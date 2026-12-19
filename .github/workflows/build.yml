@@ -103,7 +103,7 @@ jobs:
           docker run --rm --entrypoint sh "$IMAGE:$VERSION" -ec '
             node --version
             npm --version
-            node -e 'const { JSDOM } = require("/app/captcha_node/node_modules/jsdom"); console.log("jsdom", new JSDOM("<p>ok</p>").window.document.querySelector("p").textContent)'
+            node -e "const { JSDOM } = require(\"/app/captcha_node/node_modules/jsdom\"); console.log(\"jsdom\", new JSDOM(\"<p>ok</p>\").window.document.querySelector(\"p\").textContent)"
             mkdir -p /tmp/pw
             npm --prefix /tmp/pw install --ignore-scripts --no-audit --no-fund --save-exact playwright-core@1.58.2
             PLAYWRIGHT_BROWSERS_PATH=/tmp/browsers node /tmp/pw/node_modules/playwright-core/cli.js install chromium --only-shell
