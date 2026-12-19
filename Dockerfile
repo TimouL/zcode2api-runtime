@@ -54,3 +54,13 @@ RUN apt-get update \
         libxshmfence1 \
         libxtst6 \
     && rm -rf /var/lib/apt/lists/*
+
+# jsdom for inference verification. Claims always use the real browser
+# (CaptchaUsesBrowser ignores the config), but inference runs the upstream
+# captcha SDK in a simulated DOM instead of opening Chromium per request.
+# The official image already carries captcha_node/package.json and its lock
+# file, so this installs exactly what upstream pinned. Harmless while
+# http.captcha.mode stays off.
+RUN npm --prefix /app/captcha_node ci --omit=dev --ignore-scripts --no-audit --no-fund \
+    && npm cache clean --force \
+    && node -e 'const { JSDOM } = require("/app/captcha_node/node_modules/jsdom"); console.log("jsdom", new JSDOM("<p>ok</p>").window.document.querySelector("p").textContent)'
